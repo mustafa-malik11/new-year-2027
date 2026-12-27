@@ -1,0 +1,52 @@
+:root{--gold:#f7d68f;--gold-bright:#fff3cc;--gold-deep:#a86b2b;--night:#050812;--muted:#c8c4d0}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden}
+body{position:relative;background:radial-gradient(ellipse at 50% 42%,#17243b 0%,#0b1020 36%,#050812 76%);color:#fff;font-family:Manrope,Arial,sans-serif;overscroll-behavior:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.sky-glow{position:fixed;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#e3a64d18 0%,transparent 36%),radial-gradient(ellipse at 50% 100%,#243e641c,transparent 55%)}
+.light-beam{position:fixed;z-index:1;inset:-30% -20%;pointer-events:none;opacity:.28;background:conic-gradient(from 235deg at 50% 58%,transparent 0deg,#e9bd6a08 18deg,transparent 34deg,#c6d9ff08 54deg,transparent 72deg);animation:beam-drift 18s ease-in-out infinite alternate}
+@keyframes beam-drift{to{transform:rotate(9deg) scale(1.08);opacity:.42}}
+.vignette{position:fixed;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 28%,#02040bd9 100%)}
+.topline,.footer{position:fixed;z-index:4;left:0;right:0;text-align:center;color:#b9b5c1;font-size:9px;font-weight:800;letter-spacing:.34em;text-shadow:0 2px 12px #000}
+.topline{top:max(22px,env(safe-area-inset-top))}.footer{bottom:max(17px,env(safe-area-inset-bottom));font-size:8px;letter-spacing:.3em;color:#858b9c}
+.topline-star,.footer span{color:var(--gold);padding:0 8px}
+.stage{position:relative;z-index:3;width:100%;height:100%;display:grid;place-items:center;padding:64px 20px 54px}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(150px,48vw,330px)/.8 'Cormorant Garamond',Georgia,serif;letter-spacing:-.06em;color:#fff4d2;text-shadow:0 2px 0 #c28b42,0 5px 0 #815324,0 10px 25px #f6bd5b88,0 0 85px #f3c46a;opacity:0;pointer-events:none}
+.countdown.pop{animation:number-impact 1s cubic-bezier(.14,.82,.18,1) both}
+@keyframes number-impact{0%{opacity:0;transform:scale(2.25) translateY(12px);filter:blur(18px)}22%{opacity:1;filter:blur(0)}42%{transform:scale(.92)}58%{transform:scale(1.06)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.72) translateY(-22px);filter:blur(9px)}}
+.greeting{position:relative;width:min(100%,760px);text-align:center;opacity:0;visibility:hidden;transform:translateY(35px) scale(.94);transition:opacity 1.15s ease,transform 1.25s cubic-bezier(.18,.8,.2,1),visibility 1.15s;isolation:isolate}
+.greeting:before{content:"";position:absolute;z-index:-1;left:50%;top:35%;width:min(92vw,600px);height:min(92vw,600px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f5bf6220 0%,#d99c3b0c 35%,transparent 70%);filter:blur(14px)}
+.greeting.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.eyebrow{display:flex;justify-content:center;align-items:center;gap:12px;color:#e6d3ad;font-size:9px;font-weight:800;letter-spacing:.3em;opacity:0;transform:translateY(12px)}
+.greeting.show .eyebrow{animation:rise-in .8s .12s forwards}.eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.eyebrow span:last-child{transform:rotate(180deg)}
+.year-wrap{position:relative;width:max-content;margin:5px auto -5px;isolation:isolate}
+.year-shadow,.year{font:700 clamp(145px,37vw,270px)/.86 'Cormorant Garamond',Georgia,serif;letter-spacing:-.085em;padding-right:.085em}
+.year-shadow{position:absolute;inset:8px 0 -8px;color:#75471f;filter:blur(1px);transform:perspective(300px) rotateX(13deg);z-index:-1;text-shadow:0 8px 0 #5e3b20,0 16px 24px #000}
+.year{position:relative;background:linear-gradient(180deg,#fffce8 0%,#f8e5b5 17%,#e7b85e 43%,#a96b2b 63%,#f8d994 82%,#fff5d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 13px #f7cf8060);animation:year-glow 3.8s ease-in-out infinite alternate}
+.year-glint{position:absolute;top:8%;bottom:18%;left:-15%;width:28%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff8dcaa,transparent);filter:blur(5px);opacity:0;animation:glint 4.5s 1.8s ease-in-out infinite}
+@keyframes year-glow{to{filter:drop-shadow(0 0 27px #ffdf9a9c)}}@keyframes glint{0%,45%{left:-15%;opacity:0}55%{opacity:.8}75%,100%{left:110%;opacity:0}}
+.title-wrap{opacity:0;transform:translateY(15px);animation:none}.greeting.show .title-wrap{animation:rise-in .9s .48s forwards}
+.small-title{font-size:8px;letter-spacing:.48em;font-weight:800;color:#bcb6c4;margin:13px 0 5px}
+h1{font:600 clamp(28px,7.5vw,57px)/1.08 'Cormorant Garamond',Georgia,serif;letter-spacing:.105em;margin:0;text-shadow:0 5px 24px #0009}
+h1 em{font-style:normal;color:#f6d999}
+.ornament{display:flex;align-items:center;justify-content:center;gap:13px;margin:17px auto 12px;color:var(--gold);font-size:12px;opacity:0;animation:none}.greeting.show .ornament{animation:rise-in .7s .7s forwards}
+.ornament i{height:1px;width:62px;background:linear-gradient(90deg,transparent,#d9b875)}.ornament i:last-child{transform:rotate(180deg)}
+.message{font-size:clamp(13px,3.5vw,16px);line-height:1.75;color:#d5d3dd;letter-spacing:.015em;margin:0 auto;opacity:0;animation:none}.greeting.show .message{animation:rise-in .8s .84s forwards}
+.signature{margin:20px auto 0;display:flex;flex-direction:column;gap:8px;align-items:center;opacity:0;animation:none}.greeting.show .signature{animation:rise-in .8s 1.05s forwards}
+.signature span{font-size:8px;letter-spacing:.34em;color:#bcb2a2;font-weight:800}.signature strong{font:400 clamp(30px,7.5vw,43px)/1.05 'Great Vibes',cursive;color:#ffe4a7;text-shadow:0 0 22px #f4ce7b72}
+.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:23px auto 0;opacity:0;animation:none}.greeting.show .controls{animation:rise-in .8s 1.24s forwards}
+button{font:700 11px Manrope,Arial,sans-serif;letter-spacing:.02em;border-radius:999px;min-height:43px;padding:0 17px;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.95)}.primary{border:1px solid #fff0c4;background:linear-gradient(135deg,#fff4d5,#e5b65e 55%,#b87b35);color:#20170b;box-shadow:0 5px 26px #dca84c40,0 0 0 4px #eac16d12}.primary span{font-size:16px;vertical-align:-1px;margin-right:4px}
+.glass{border:1px solid #ffffff38;background:linear-gradient(135deg,#ffffff18,#ffffff08);color:#f5eddf;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff12,0 8px 24px #0003}.glass span{color:var(--gold);margin-right:5px}
+.tiny-note{display:flex;align-items:center;justify-content:center;gap:9px;font-size:7px;font-weight:800;letter-spacing:.27em;color:#858b9c;margin-top:17px;opacity:0;animation:none}.greeting.show .tiny-note{animation:rise-in .7s 1.42s forwards}.tiny-note span{width:16px;height:1px;background:#9a8158}
+@keyframes rise-in{to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .stage{padding:58px 18px 48px}.greeting{width:100%;max-width:440px}.eyebrow{font-size:7px;letter-spacing:.25em;gap:8px}.eyebrow span{width:18px}
+ .year-wrap{margin:8px auto -2px}.year-shadow,.year{font-size:clamp(142px,40vw,190px)}.small-title{font-size:7px;margin-top:11px;letter-spacing:.42em}
+ h1{font-size:clamp(28px,8vw,36px);letter-spacing:.075em}.ornament{margin:14px auto 10px}.ornament i{width:44px}
+ .message{font-size:13px;line-height:1.65;max-width:340px}.signature{margin-top:17px;gap:7px}.signature span{font-size:7px;letter-spacing:.27em}.signature strong{font-size:34px}
+ .controls{gap:7px;margin-top:19px}button{min-height:42px;padding:0 14px;font-size:10px}.tiny-note{margin-top:14px;font-size:6px;letter-spacing:.22em}.topline{font-size:7px;letter-spacing:.23em}.footer{font-size:7px;letter-spacing:.23em}
+}
+@media(max-height:740px) and (max-width:600px){.stage{padding-top:47px;padding-bottom:42px}.year-shadow,.year{font-size:clamp(118px,34vw,150px)}.small-title{margin-top:8px}.ornament{margin:10px auto 7px}.signature{margin-top:12px}.controls{margin-top:14px}.tiny-note{margin-top:10px}}
+@media(max-height:620px) and (max-width:600px){.topline{top:9px}.footer{bottom:8px}.stage{padding:28px 14px}.year-shadow,.year{font-size:112px}.eyebrow{font-size:6px}.small-title{margin:4px 0}h1{font-size:25px}.ornament{margin:6px auto}.message{font-size:11px}.signature{margin-top:8px}.signature strong{font-size:28px}.controls{margin-top:10px}button{min-height:36px}.tiny-note{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
