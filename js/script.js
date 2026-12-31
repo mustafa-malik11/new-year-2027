@@ -9,13 +9,6 @@
   const replayBtn = document.querySelector('#replay');
   const shareBtn = document.querySelector('#share');
   const toast = document.querySelector('#toast');
-  const editNameBtn = document.querySelector('#editName');
-  const nameModal = document.querySelector('#nameModal');
-  const nameForm = document.querySelector('#nameForm');
-  const nameInput = document.querySelector('#nameInput');
-  const senderName = document.querySelector('#senderName');
-  const defaultSenderName = 'Ghulam Mustafa Malik';
-  let currentSenderName = defaultSenderName;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palette = ['#f8d99b', '#ffb36b', '#ff8f9b', '#c3a0ff', '#8bdfff', '#fff4d6', '#e8b6dc'];
   const rand = (min, max) => Math.random() * (max - min) + min;
@@ -212,43 +205,6 @@
     raf = requestAnimationFrame(frame);
   }
 
-  function openNameEditor() {
-    nameInput.value = currentSenderName;
-    nameModal.classList.add('open');
-    nameModal.setAttribute('aria-hidden', 'false');
-    window.setTimeout(() => nameInput.focus(), 80);
-  }
-  function closeNameEditor() {
-    nameModal.classList.remove('open');
-    nameModal.setAttribute('aria-hidden', 'true');
-    editNameBtn.focus();
-  }
-  function applySenderName(name) {
-    const cleanName = name.trim().replace(/\s+/g, ' ').slice(0, 40);
-    if (!cleanName) return;
-    currentSenderName = cleanName;
-    senderName.textContent = cleanName;
-    try { localStorage.setItem('newYear2027SenderName', cleanName); } catch (error) {}
-  }
-  try {
-    const savedName = localStorage.getItem('newYear2027SenderName');
-    if (savedName) applySenderName(savedName);
-  } catch (error) {}
-  editNameBtn.addEventListener('click', openNameEditor);
-  document.querySelector('#cancelName').addEventListener('click', closeNameEditor);
-  nameModal.addEventListener('click', event => {
-    if (event.target === nameModal) closeNameEditor();
-  });
-  nameForm.addEventListener('submit', event => {
-    event.preventDefault();
-    applySenderName(nameInput.value);
-    closeNameEditor();
-    showToast('Your greeting name has been updated!');
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nameModal.classList.contains('open')) closeNameEditor();
-  });
-
   replayBtn.addEventListener('click', startExperience);
   soundBtn.addEventListener('click', async () => {
     if (musicOn && musicStarted) {
@@ -270,7 +226,7 @@
     if (musicOn && !musicStarted) startMusic();
   }, { once: true });
   shareBtn.addEventListener('click', async () => {
-    const message = '🎆 Happy New Year 2027! May your year bring happiness, success, peace and endless new opportunities.\n\nWith warm wishes from ' + currentSenderName + '.\n\n' + window.location.href;
+    const message = '🎆 Happy New Year 2027! May your year bring happiness, success, peace and endless new opportunities.\n\nWith warm wishes from Ghulam Mustafa Malik.\n\n' + window.location.href;
     try {
       if (navigator.share) {
         await navigator.share({ title: 'Happy New Year 2027', text: message, url: window.location.href });

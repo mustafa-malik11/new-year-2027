@@ -19,7 +19,7 @@
 
   <header class="topbar">
     <div class="brand-mark"><span class="brand-star">✦</span><span>THE MIDNIGHT EDITION</span></div>
-    <div class="top-actions"><button id="editName" class="name-trigger" type="button" aria-haspopup="dialog">✎ Personalize</button><div class="top-date">31 DEC <i></i> 2026</div></div>
+    <div class="top-date">31 DEC <i></i> 2026</div>
   </header>
 
   <main class="stage">
@@ -37,7 +37,7 @@
       <p class="message">May 2027 bring you happiness, success,<br class="desktop-break"> peace and endless new opportunities.</p>
       <div class="signature">
         <span>WITH WARM WISHES FROM</span>
-        <strong id="senderName">Ghulam Mustafa Malik</strong>
+        <strong>Ghulam Mustafa Malik</strong>
       </div>
       <div class="controls" aria-label="Greeting controls">
         <button id="replay" class="control primary" type="button"><span class="control-icon">↻</span> Replay</button>
@@ -50,19 +50,6 @@
 
   <footer class="footer"><span>MADE TO WELCOME</span><b>2027</b></footer>
   <audio id="backgroundMusic" src="assets/audio/new-year-celebration.mp3" preload="auto" autoplay loop></audio>
-  <section class="name-modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" aria-hidden="true">
-    <form class="name-panel" id="nameForm">
-      <span class="name-kicker">MAKE IT YOURS</span>
-      <h2 id="nameTitle">Your celebration, your name.</h2>
-      <p>Enter your name to personalize the New Year greeting.</p>
-      <label for="nameInput">YOUR NAME</label>
-      <input id="nameInput" name="name" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name" required>
-      <div class="name-actions">
-        <button class="control glass" id="cancelName" type="button">Cancel</button>
-        <button class="control primary" type="submit">Save Name</button>
-      </div>
-    </form>
-  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/script.js"></script>
 </body>

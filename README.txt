@@ -30,9 +30,3 @@ NOTES
 - The soundtrack is an original synthesized instrumental created for this website.
 - Google Fonts are used when an internet connection is available; fallback fonts are included.
 - No build tools or frameworks are required.
-
-PERSONALIZE YOUR GREETING
-- Select the Personalize button at the top of the page.
-- Enter your name and press Save Name.
-- Your name appears in the greeting and is saved on that device/browser.
-- The Share button also uses the personalized name.
